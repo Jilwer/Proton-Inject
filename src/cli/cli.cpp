@@ -167,7 +167,8 @@ std::expected<void, std::string> run_cli(int argc, char** argv) {
     app.add_option("--loader-console", loader_console,
                    "Loader console: alloc (new window), attach (reuse the game's existing "
                    "console, e.g. BepInEx's), none (default: alloc)");
-    app.add_option("--method", method, "Injection method: crt, apc, nt, liatll (default: crt)");
+    app.add_option("--method", method,
+                   "Injection method: crt, apc, nt, liatll, liatmm (default: crt)");
     app.add_flag("--non-steam", non_steam,
                  "Non-Steam game: attach via umu-run (launch the game yourself first)");
     app.add_option("--proton-path", proton_path,
@@ -246,7 +247,7 @@ std::expected<void, std::string> run_cli(int argc, char** argv) {
         const auto normalized = normalize_method(method);
         if (!valid_method(normalized)) {
             return std::unexpected("Invalid method \"" + method +
-                                   "\" (want: crt, apc, nt, liatll)");
+                                   "\" (want: crt, apc, nt, liatll, liatmm)");
         }
         config->method = normalized;
     }

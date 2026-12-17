@@ -4,6 +4,7 @@
 #include "core/embedded_assets.hpp"
 #include "core/method.hpp"
 #include "native/inject_mem.hpp"
+#include "native/manual_map.hpp"
 #include "native/process.hpp"
 #include "proton/proton.hpp"
 #include "utils/utils.hpp"
@@ -569,6 +570,9 @@ std::expected<void, std::string> Injector::run_iat(const InjectOptions& options,
         return std::unexpected(last_error);
     }
     debug("Using pid " + std::to_string(pid) + " for " + options.method + " injection");
+    if (normalize_method(options.method) == kMethodLiatMm) {
+        return inject_dll_via_manual_map(pid, target_dll);
+    }
     return inject_dll_via_iat(pid, target_dll);
 }
 

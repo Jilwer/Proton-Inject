@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.25)
 
-project(proton-inject VERSION 1.3.3 LANGUAGES CXX)
+project(proton-inject VERSION 1.4.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -123,6 +123,8 @@ set(SOURCES
     src/native/process.cpp
     src/native/pe_export.cpp
     src/native/inject_mem.cpp
+    src/native/iat_hook.cpp
+    src/native/manual_map.cpp
     src/gui/application.cpp
     src/gui/app_icon.cpp
     src/gui/qt/form.cpp

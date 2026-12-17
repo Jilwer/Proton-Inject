@@ -53,8 +53,11 @@ struct Choice {
     const char* label;
 };
 
-constexpr std::array<Choice, 4> kMethods{
-    {{"crt", "crt (default)"}, {"apc", "apc"}, {"nt", "nt"}, {"liatll", "liat+ll"}}};
+constexpr std::array<Choice, 5> kMethods{{{"crt", "crt (default)"},
+                                          {"apc", "apc"},
+                                          {"nt", "nt"},
+                                          {"liatll", "liat+ll"},
+                                          {"liatmm", "liat+mm"}}};
 
 constexpr std::array<Choice, 3> kConsoleModes{
     {{"alloc", "New window"}, {"attach", "Use existing"}, {"none", "Off"}}};
@@ -339,7 +342,8 @@ void MainWindow::add_injection_group(form::Form& form) {
     m_method_combo->setToolTip(
         QStringLiteral("crt, apc and nt run the Windows injector inside the prefix, so they need "
                        "the game's Steam or Proton details. liat+ll hooks a game IAT from Linux "
-                       "and calls LoadLibrary; it needs nothing but the .exe name."));
+                       "and calls LoadLibrary; liat+mm hooks the same IAT and manually maps the "
+                       "DLL. Both need nothing but the .exe name."));
     auto* delay_label = new QLabel(QStringLiteral("Delay (ms)"));
     m_sleep_entry = make_entry(QStringLiteral("0"));
     m_sleep_entry->setFixedWidth(kDelayFieldWidth);

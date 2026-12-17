@@ -2,6 +2,6 @@
 
 namespace proton_inject {
 
-inline constexpr const char* kVersion = "1.3.3";
+inline constexpr const char* kVersion = "1.4.0";
 
 }  // namespace proton_inject
