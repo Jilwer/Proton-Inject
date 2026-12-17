@@ -51,7 +51,7 @@ Profiles and settings are left in place.
 | `crt` | CreateRemoteThread | Low | Highest |
 | `apc` | QueueUserAPC | Medium | High |
 | `nt` | NtCreateThreadEx | High | High |
-| `liatll` | Linux IAT hook + LoadLibrary (`/proc/pid/mem`) | Highest | Needs same-uid mem access; 64-bit Proton only |
+| `liatll` | Linux IAT hook + LoadLibrary (`/proc/pid/mem`) | Higher | Needs same-uid mem access; 64-bit Proton only |
 | `liatmm` | Linux IAT hook + manual map (`/proc/pid/mem`) | Highest | Needs same-uid mem access; 64-bit Proton only |
 
 
